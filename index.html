@@ -72,11 +72,103 @@
       background: linear-gradient(to bottom, #0F1A3D, #FFD700);
       clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
     }
+    .whatsapp-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      animation: pulse 2s infinite;
+    }
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .popup-content {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 90%;
+      width: 500px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .popup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #555;
+    }
+    @media (max-width: 768px) {
+      .hero-section {
+        background-image: url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') !important;
+      }
+      .popup-content {
+        width: 90%;
+        padding: 1.5rem;
+      }
+    }
   </style>
 </head>
 <body class="font-body bg-cream text-navy">
+  <!-- Popup Modal -->
+  <div class="popup-overlay" id="popupModal">
+    <div class="popup-content bg-navy text-white border-2 border-gold">
+      <span class="popup-close text-gold" id="closePopup">&times;</span>
+      <h2 class="text-3xl font-heading font-bold mb-4 text-gold">COMING SOON</h2>
+      <h3 class="text-2xl font-heading mb-6">REGISTER FOR EXCLUSIVE PRE-LAUNCH OFFERS</h3>
+      <h4 class="text-xl font-heading mb-8 text-gold">TRUMP TOWER</h4>
+      
+      <div class="grid grid-cols-1 gap-6 text-left mb-8">
+        <div class="flex items-start">
+          <div class="text-gold text-xl mr-3 mt-1">
+            <i class="fas fa-infinity"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-lg">INFINITY POOL</h5>
+            <p class="text-sm">50m sky pool with panoramic city views and private cabanas</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start">
+          <div class="text-gold text-xl mr-3 mt-1">
+            <i class="fas fa-spa"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-lg">WELLNESS SPA</h5>
+            <p class="text-sm">World-class spa with traditional and contemporary treatments</p>
+          </div>
+        </div>
+        
+        <div class="flex items-start">
+          <div class="text-gold text-xl mr-3 mt-1">
+            <i class="fas fa-dumbbell"></i>
+          </div>
+          <div>
+            <h5 class="font-bold text-lg">FITNESS CENTER</h5>
+            <p class="text-sm">State-of-the-art gym with personal trainers and wellness programs</p>
+          </div>
+        </div>
+      </div>
+      
+      <button class="bg-gold text-navy px-6 py-2 rounded-full font-bold hover:bg-darkgold transition-all" id="registerBtn">
+        REGISTER NOW
+      </button>
+    </div>
+  </div>
+
   <!-- Header -->
-  <header class="fixed w-full z-50 transition-all duration-500" id="navbar">
+  <header class="fixed w-full z-40 transition-all duration-500" id="navbar" style="top: 0;">
     <div class="container mx-auto px-4 py-3 flex justify-between items-center">
       <div class="logo">
         <h1 class="text-xl md:text-2xl font-heading font-bold text-white">TRUMP TOWER</h1>
@@ -112,7 +204,7 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="h-screen bg-cover bg-center flex items-center justify-center text-center relative overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')">
+  <section class="hero-section h-screen bg-cover bg-center flex items-center justify-center text-center relative overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')">
     <div class="absolute inset-0 hero-gradient"></div>
     <div class="container mx-auto px-4 relative z-10">
       <h1 class="text-5xl md:text-7xl font-heading font-bold mb-4 text-white">
@@ -132,7 +224,10 @@
         </div>
       </h1>
       <p class="text-lg md:text-xl text-gold mb-6 font-semibold tracking-widest">BANDRA WEST, MUMBAI</p>
-      <a href="#contact" class="inline-block bg-transparent border-2 border-gold text-gold px-8 py-2 rounded-full font-bold hover:bg-gold hover:text-navy transition-all transform hover:scale-105 animate-pulse-slow">EXPLORE</a>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#contact" class="inline-block bg-transparent border-2 border-gold text-gold px-8 py-2 rounded-full font-bold hover:bg-gold hover:text-navy transition-all transform hover:scale-105 animate-pulse-slow">EXPLORE</a>
+        <a href="#" class="inline-block bg-gold text-navy px-8 py-2 rounded-full font-bold hover:bg-darkgold hover:text-white transition-all transform hover:scale-105" id="virtualTourBtn">VIRTUAL TOUR</a>
+      </div>
     </div>
     <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
       <a href="#overview" class="text-white text-2xl"><i class="fas fa-chevron-down"></i></a>
@@ -436,13 +531,6 @@
           <a href="#" class="text-lg text-gold hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
           <a href="#" class="text-lg text-gold hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
         </div>
-        
-        <!-- <div class="text-center md:text-right">
-          <p class="text-xs text-gold mb-1">SALES OFFICE</p>
-          <p class="text-xs">Trump Tower Sales Gallery, Bandra West, Mumbai</p>
-          <p class="text-xs">+91 22 1234 5678 | sales@trumptowermumbai.com</p>
-        </div>
-      </div> -->
       
       <div class="border-t border-gray-800 mt-4 pt-4 flex flex-col md:flex-row justify-between items-center">
         <p class="text-xs mb-2 md:mb-0">© 2023 TRUMP TOWER MUMBAI. ALL RIGHTS RESERVED.</p>
@@ -454,6 +542,11 @@
       </div>
     </div>
   </footer>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/919876543210" class="whatsapp-button bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </a>
 
   <script>
     // Mobile Menu Toggle
@@ -478,7 +571,7 @@
     
     // Navbar scroll effect
     const navbar = document.getElementById('navbar');
-    const heroSection = document.querySelector('section.hero');
+    const heroSection = document.querySelector('.hero-section');
     
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -515,6 +608,44 @@
       });
     });
     
+    // Virtual Tour Button
+    document.getElementById('virtualTourBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Virtual tour feature coming soon! Our sales team will contact you with details.');
+    });
+    
+    // Popup Modal
+    const popupModal = document.getElementById('popupModal');
+    const closePopup = document.getElementById('closePopup');
+    const registerBtn = document.getElementById('registerBtn');
+    
+    // Show popup after 2 seconds
+    setTimeout(() => {
+      popupModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }, 2000);
+    
+    // Close popup
+    closePopup.addEventListener('click', () => {
+      popupModal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
+    
+    // Register button
+    registerBtn.addEventListener('click', () => {
+      popupModal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      window.location.href = '#contact';
+    });
+    
+    // Close when clicking outside
+    popupModal.addEventListener('click', (e) => {
+      if (e.target === popupModal) {
+        popupModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    });
+
     // Animation on scroll
     const animateElements = document.querySelectorAll('.animate-slide-up, .animate-fade-in');
     
@@ -532,6 +663,7 @@
       element.style.transform = 'translateY(20px)';
       animateOnScroll.observe(element);
     });
+
   </script>
 </body>
 </html>

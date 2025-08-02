@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trump Tower | Ultra Luxury Residences</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#FFD700',
+            darkgold: '#C5A000',
+            navy: '#0F1A3D',
+            cream: '#F5F2EA',
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'text-reveal': 'textReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            textReveal: {
+              '0%': { transform: 'translateY(100%)' },
+              '100%': { transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      overflow-x: hidden;
+    }
+    .mobile-menu.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .mobile-menu.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-menu.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, rgba(15,26,61,0.9) 0%, rgba(197,160,0,0.7) 100%);
+    }
+    .text-reveal {
+      overflow: hidden;
+    }
+    .text-reveal span {
+      display: inline-block;
+      animation: textReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      animation-delay: calc(0.1s * var(--i));
+    }
+    .section-divider {
+      height: 80px;
+      background: linear-gradient(to bottom, #0F1A3D, #FFD700);
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+    }
+  </style>
+</head>
+<body class="font-body bg-cream text-navy">
+  <!-- Header -->
+  <header class="fixed w-full z-50 transition-all duration-500" id="navbar">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="logo">
+        <h1 class="text-xl md:text-2xl font-heading font-bold text-white">TRUMP TOWER</h1>
+      </div>
+      
+      <nav class="hidden lg:block">
+        <ul class="flex space-x-6 md:space-x-8">
+          <li><a href="#overview" class="font-semibold text-white hover:text-gold transition-colors">OVERVIEW</a></li>
+          <li><a href="#amenities" class="font-semibold text-white hover:text-gold transition-colors">AMENITIES</a></li>
+          <li><a href="#residences" class="font-semibold text-white hover:text-gold transition-colors">RESIDENCES</a></li>
+          <li><a href="#location" class="font-semibold text-white hover:text-gold transition-colors">LOCATION</a></li>
+          <li><a href="#contact" class="bg-gold text-navy px-6 py-1.5 rounded-full font-bold hover:bg-darkgold transition-all transform hover:scale-105">ENQUIRE</a></li>
+        </ul>
+      </nav>
+      
+      <div class="mobile-menu lg:hidden cursor-pointer z-50">
+        <span class="block w-6 h-0.5 bg-white my-1.5 transition-all duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white my-1.5 transition-all duration-300"></span>
+        <span class="block w-6 h-0.5 bg-white my-1.5 transition-all duration-300"></span>
+      </div>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav hidden lg:hidden fixed inset-0 bg-navy bg-opacity-95 z-40 flex items-center justify-center transition-opacity duration-300">
+      <ul class="text-center space-y-6">
+        <li><a href="#overview" class="text-2xl font-bold text-white hover:text-gold transition-colors block py-2">OVERVIEW</a></li>
+        <li><a href="#amenities" class="text-2xl font-bold text-white hover:text-gold transition-colors block py-2">AMENITIES</a></li>
+        <li><a href="#residences" class="text-2xl font-bold text-white hover:text-gold transition-colors block py-2">RESIDENCES</a></li>
+        <li><a href="#location" class="text-2xl font-bold text-white hover:text-gold transition-colors block py-2">LOCATION</a></li>
+        <li><a href="#contact" class="text-2xl font-bold text-gold hover:text-white transition-colors block py-2">ENQUIRE</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="h-screen bg-cover bg-center flex items-center justify-center text-center relative overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container mx-auto px-4 relative z-10">
+      <h1 class="text-5xl md:text-7xl font-heading font-bold mb-4 text-white">
+        <div class="text-reveal">
+          <span style="--i:1">T</span>
+          <span style="--i:2">R</span>
+          <span style="--i:3">U</span>
+          <span style="--i:4">M</span>
+          <span style="--i:5">P</span>
+        </div>
+        <div class="text-reveal">
+          <span style="--i:6">T</span>
+          <span style="--i:7">O</span>
+          <span style="--i:8">W</span>
+          <span style="--i:9">E</span>
+          <span style="--i:10">R</span>
+        </div>
+      </h1>
+      <p class="text-lg md:text-xl text-gold mb-6 font-semibold tracking-widest">BANDRA WEST, MUMBAI</p>
+      <a href="#contact" class="inline-block bg-transparent border-2 border-gold text-gold px-8 py-2 rounded-full font-bold hover:bg-gold hover:text-navy transition-all transform hover:scale-105 animate-pulse-slow">EXPLORE</a>
+    </div>
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <a href="#overview" class="text-white text-2xl"><i class="fas fa-chevron-down"></i></a>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section id="overview" class="relative bg-navy text-white py-12 md:py-16">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="flex flex-col lg:flex-row items-center">
+        <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-8">
+          <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
+            <span class="text-gold">ULTRA LUXURY</span><br>
+            REDEFINED
+          </h2>
+          <p class="mb-6 leading-relaxed">Trump Tower Mumbai stands as an architectural masterpiece in the heart of Bandra West, offering unparalleled luxury residences with breathtaking views of the Arabian Sea. Experience the pinnacle of sophisticated living.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <span class="text-gold text-xl mr-3">•</span>
+              <span>3.5 & 4.5 BHK ultra-luxury residences</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-gold text-xl mr-3">•</span>
+              <span>Signature Trump concierge services</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-gold text-xl mr-3">•</span>
+              <span>Private elevators for each residence</span>
+            </li>
+          </ul>
+        </div>
+        <div class="lg:w-1/2 mt-8 lg:mt-0">
+          <div class="relative animate-float">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Luxury Residence" class="rounded-lg shadow-2xl w-full">
+            <div class="absolute -inset-3 border-2 border-gold rounded-lg pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section id="amenities" class="py-12 md:py-16 bg-cream">
+    <div class="container mx-auto px-4 md:px-6">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-10">
+        <span class="text-navy">EXCLUSIVE</span>
+        <span class="text-gold"> AMENITIES</span>
+      </h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-500 transform hover:-translate-y-2">
+          <div class="text-gold text-4xl mb-4">
+            <i class="fas fa-infinity"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold mb-3">INFINITY POOL</h3>
+          <p class="text-gray-700 text-sm">50m sky pool with panoramic city views and private cabanas</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-500 transform hover:-translate-y-2">
+          <div class="text-gold text-4xl mb-4">
+            <i class="fas fa-spa"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold mb-3">WELLNESS SPA</h3>
+          <p class="text-gray-700 text-sm">World-class spa with traditional and contemporary treatments</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-500 transform hover:-translate-y-2">
+          <div class="text-gold text-4xl mb-4">
+            <i class="fas fa-dumbbell"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold mb-3">FITNESS CENTER</h3>
+          <p class="text-gray-700 text-sm">State-of-the-art gym with personal trainers and wellness programs</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-500 transform hover:-translate-y-2">
+          <div class="text-gold text-4xl mb-4">
+            <i class="fas fa-wine-glass-alt"></i>
+          </div>
+          <h3 class="text-xl font-heading font-bold mb-3">PRIVATE CLUB</h3>
+          <p class="text-gray-700 text-sm">Exclusive members-only club with fine dining and entertainment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Residences Section -->
+  <section id="residences" class="py-12 md:py-16 bg-navy text-white">
+    <div class="section-divider -mt-16"></div>
+    <div class="container mx-auto px-4 md:px-6">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-10">
+        <span class="text-gold">LUXURY</span>
+        <span> RESIDENCES</span>
+      </h2>
+      
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/2">
+          <div class="sticky top-24">
+            <div class="bg-gold text-navy p-6 rounded-lg shadow-2xl mb-6 transform transition-all hover:scale-105 duration-500">
+              <h3 class="text-2xl font-heading font-bold mb-3">THE TRUMP RESIDENCE</h3>
+              <p class="mb-4">4.5 BHK ultra-luxury penthouse with 360° views, private terrace, and bespoke interiors.</p>
+              <ul class="space-y-2 mb-6">
+                <li class="flex items-center">
+                  <i class="fas fa-arrows-alt text-navy mr-2"></i>
+                  <span>8,500 sq.ft. living space</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-umbrella-beach text-navy mr-2"></i>
+                  <span>Private rooftop infinity pool</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-wine-bottle text-navy mr-2"></i>
+                  <span>Temperature-controlled wine cellar</span>
+                </li>
+              </ul>
+              <a href="#contact" class="inline-block bg-navy text-gold px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition-all">ENQUIRE</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="lg:w-1/2">
+          <div class="grid grid-cols-1 gap-6">
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm border border-gold border-opacity-20 transform transition-all hover:scale-102 duration-300">
+              <h3 class="text-xl font-heading font-bold text-gold mb-2">4.5 BHK RESIDENCE</h3>
+              <p class="mb-3">From ₹35 Crore</p>
+              <ul class="space-y-2">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>5,200 - 6,800 sq.ft.</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>Private elevator access</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>Smart home technology</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm border border-gold border-opacity-20 transform transition-all hover:scale-102 duration-300">
+              <h3 class="text-xl font-heading font-bold text-gold mb-2">3.5 BHK RESIDENCE</h3>
+              <p class="mb-3">From ₹22 Crore</p>
+              <ul class="space-y-2">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>3,800 - 4,500 sq.ft.</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>Panoramic sea views</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>Custom Italian kitchens</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm border border-gold border-opacity-20 transform transition-all hover:scale-102 duration-300">
+              <h3 class="text-xl font-heading font-bold text-gold mb-2">PENTHOUSE COLLECTION</h3>
+              <p class="mb-3">Price on request</p>
+              <ul class="space-y-2">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>7,000 - 10,000 sq.ft.</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>Private terraces & pools</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-gold mr-2"></i>
+                  <span>Bespoke interior packages</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location" class="py-12 md:py-16 bg-cream">
+    <div class="container mx-auto px-4 md:px-6">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-10">
+        <span class="text-navy">PRIME</span>
+        <span class="text-gold"> LOCATION</span>
+      </h2>
+      
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-1/2">
+          <div class="bg-white p-6 rounded-lg shadow-xl h-full">
+            <h3 class="text-2xl font-heading font-bold mb-4 text-gold">BANDRA WEST</h3>
+            <p class="mb-6">Trump Tower occupies the most prestigious address in Mumbai's most exclusive neighborhood, offering unparalleled access to the city's finest amenities.</p>
+            
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="text-gold text-xl mr-3 mt-1">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">LANDMARK LOCATION</h4>
+                  <p class="text-sm">At the intersection of Bandra's most coveted streets</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="text-gold text-xl mr-3 mt-1">
+                  <i class="fas fa-road"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">CONNECTIVITY</h4>
+                  <p class="text-sm">5 minutes to Bandra-Worli Sea Link<br>
+                  10 minutes to Bandra Kurla Complex<br>
+                  20 minutes to International Airport</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="text-gold text-xl mr-3 mt-1">
+                  <i class="fas fa-utensils"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">LIFESTYLE</h4>
+                  <p class="text-sm">Michelin-starred restaurants<br>
+                  Luxury retail boutiques<br>
+                  Art galleries and cultural centers</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="lg:w-1/2">
+          <div class="rounded-lg overflow-hidden shadow-xl h-full">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.755837355866!2d72.8213143153799!3d19.05284425838145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c96a34dc4401%3A0x3ffc07e83942b9f3!2sBandra%20West%2C%20Mumbai!5e0!3m2!1sen!2sin!4v1620634466465!5m2!1sen!2sin" 
+              class="w-full h-full min-h-[400px]" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-12 md:py-16 bg-navy text-white">
+    <div class="container mx-auto px-4 md:px-6 max-w-4xl">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-6">
+        <span class="text-gold">EXCLUSIVE</span>
+        <span> ENQUIRIES</span>
+      </h2>
+      <p class="text-center mb-8">For private viewings and availability, please contact our sales team</p>
+      
+      <form class="bg-white bg-opacity-10 p-6 md:p-8 rounded-lg backdrop-blur-sm border border-gold border-opacity-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <input type="text" placeholder="Full Name" class="w-full px-4 py-3 bg-white bg-opacity-10 border-b border-gold border-opacity-50 focus:outline-none focus:border-opacity-100 placeholder-white placeholder-opacity-70 transition-colors duration-300">
+          </div>
+          <div>
+            <input type="email" placeholder="Email Address" class="w-full px-4 py-3 bg-white bg-opacity-10 border-b border-gold border-opacity-50 focus:outline-none focus:border-opacity-100 placeholder-white placeholder-opacity-70 transition-colors duration-300">
+          </div>
+          <div>
+            <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 bg-white bg-opacity-10 border-b border-gold border-opacity-50 focus:outline-none focus:border-opacity-100 placeholder-white placeholder-opacity-70 transition-colors duration-300">
+          </div>
+          <div>
+            <select class="w-full px-4 py-3 bg-white bg-opacity-10 border-b border-gold border-opacity-50 focus:outline-none focus:border-opacity-100 appearance-none">
+              <option value="" disabled selected>Interested In</option>
+              <option>3.5 BHK Residence</option>
+              <option>4.5 BHK Residence</option>
+              <option>Penthouse Collection</option>
+              <option>Other Enquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-6">
+          <textarea placeholder="Your Message" class="w-full px-4 py-3 bg-white bg-opacity-10 border-b border-gold border-opacity-50 focus:outline-none focus:border-opacity-100 placeholder-white placeholder-opacity-70 h-32 transition-colors duration-300"></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-gold text-navy px-8 py-3 rounded-full font-bold hover:bg-darkgold transition-all transform hover:scale-105">SUBMIT ENQUIRY</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-6">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h2 class="text-lg font-heading font-bold">TRUMP TOWER</h2>
+        </div>
+        
+        <div class="flex space-x-4 mb-4 md:mb-0">
+          <a href="#" class="text-lg text-gold hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-lg text-gold hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="text-lg text-gold hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        
+        <!-- <div class="text-center md:text-right">
+          <p class="text-xs text-gold mb-1">SALES OFFICE</p>
+          <p class="text-xs">Trump Tower Sales Gallery, Bandra West, Mumbai</p>
+          <p class="text-xs">+91 22 1234 5678 | sales@trumptowermumbai.com</p>
+        </div>
+      </div> -->
+      
+      <div class="border-t border-gray-800 mt-4 pt-4 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-xs mb-2 md:mb-0">© 2023 TRUMP TOWER MUMBAI. ALL RIGHTS RESERVED.</p>
+        <div class="flex space-x-3">
+          <a href="#" class="text-xs hover:text-gold transition-colors">PRIVACY POLICY</a>
+          <a href="#" class="text-xs hover:text-gold transition-colors">TERMS OF USE</a>
+          <a href="#" class="text-xs hover:text-gold transition-colors">SITEMAP</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileNav = document.querySelector('.mobile-nav');
+    const body = document.body;
+    
+    mobileMenu.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      mobileNav.classList.toggle('hidden');
+      body.classList.toggle('overflow-hidden');
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        mobileNav.classList.add('hidden');
+        body.classList.remove('overflow-hidden');
+      });
+    });
+    
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    const heroSection = document.querySelector('section.hero');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          navbar.classList.add('bg-navy', 'shadow-lg');
+          navbar.classList.remove('bg-transparent');
+        } else {
+          navbar.classList.add('bg-transparent');
+          navbar.classList.remove('bg-navy', 'shadow-lg');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    observer.observe(heroSection);
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          const headerHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = targetElement.offsetTop - headerHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Animation on scroll
+    const animateElements = document.querySelectorAll('.animate-slide-up, .animate-fade-in');
+    
+    const animateOnScroll = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          animateOnScroll.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    animateElements.forEach(element => {
+      element.style.opacity = '0';
+      element.style.transform = 'translateY(20px)';
+      animateOnScroll.observe(element);
+    });
+  </script>
+</body>
+</html>
